@@ -3,24 +3,41 @@
   <h1>Iniciar sesión</h1>
   <p>Ingresa tus datos para acceder a TodoTienda.</p>
 
-  <form (ngSubmit)="iniciarSesion()">
+  <form [formGroup]="formulario" (ngSubmit)="iniciarSesion()">
     <label>Correo electrónico</label>
     <input
       type="email"
-      name="correo"
-      [(ngModel)]="correo"
+      formControlName="correo"
       placeholder="Ingresa tu correo"
-      required
     >
+
+    <small
+      class="error"
+      *ngIf="formulario.get('correo')?.touched && formulario.get('correo')?.hasError('required')"
+    >
+      El correo es obligatorio.
+    </small>
+
+    <small
+      class="error"
+      *ngIf="formulario.get('correo')?.touched && formulario.get('correo')?.hasError('email')"
+    >
+      Ingresa un correo válido.
+    </small>
 
     <label>Contraseña</label>
     <input
       type="password"
-      name="password"
-      [(ngModel)]="password"
+      formControlName="password"
       placeholder="Ingresa tu contraseña"
-      required
     >
+
+    <small
+      class="error"
+      *ngIf="formulario.get('password')?.touched && formulario.get('password')?.hasError('required')"
+    >
+      La contraseña es obligatoria.
+    </small>
 
     <button type="submit">Ingresar</button>
   </form>

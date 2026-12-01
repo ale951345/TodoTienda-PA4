@@ -1,6 +1,5 @@
-
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Producto } from '../models/producto';
 
@@ -13,20 +12,12 @@ export class ProductosService {
 
   constructor(private http: HttpClient) {}
 
-  // Obtener productos (público)
+  // Obtener productos
   obtenerProductos(): Observable<Producto[]> {
-    return this.http.get<Producto[]>(this.apiUrl);
-  }
-
-  // Obtener el token para las operaciones protegidas
-  private obtenerHeaders(): { headers: HttpHeaders } {
-    const token = localStorage.getItem('token');
-
-    return {
-      headers: new HttpHeaders({
-        Authorization: `Bearer ${token || ''}`
-      })
-    };
+    return this.http.get<Producto[]>(
+      this.apiUrl,
+      { withCredentials: true }
+    );
   }
 
   // Registrar producto
@@ -34,7 +25,7 @@ export class ProductosService {
     return this.http.post<Producto>(
       this.apiUrl,
       producto,
-      this.obtenerHeaders()
+      { withCredentials: true }
     );
   }
 
@@ -46,7 +37,7 @@ export class ProductosService {
     return this.http.put<Producto>(
       `${this.apiUrl}/${id}`,
       producto,
-      this.obtenerHeaders()
+      { withCredentials: true }
     );
   }
 
@@ -54,7 +45,7 @@ export class ProductosService {
   eliminarProducto(id: string): Observable<{ mensaje: string }> {
     return this.http.delete<{ mensaje: string }>(
       `${this.apiUrl}/${id}`,
-      this.obtenerHeaders()
+      { withCredentials: true }
     );
   }
 }

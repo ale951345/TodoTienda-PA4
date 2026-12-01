@@ -1,17 +1,43 @@
 const jwt = require('jsonwebtoken');
 
+// Obtener una cookie por su nombre
+function obtenerCookie(req, nombre) {
+  const cookies = req.headers.cookie;
+
+  if (!cookies) {
+    return null;
+  }
+
+  const cookie = cookies
+    .split(';')
+    .map(item => item.trim())
+    .find(item => item.startsWith(`${nombre}=`));
+
+  return cookie
+    ? decodeURIComponent(cookie.substring(nombre.length + 1))
+    : null;
+}
+
 // Verificar si el usuario tiene un token válido
 const verificarToken = (req, res, next) => {
   try {
     const encabezado = req.headers.authorization;
 
-    if (!encabezado || !encabezado.startsWith('Bearer ')) {
+    // Primero intenta obtener el token Bearer.
+    // Si no existe, utiliza la cookie compartida.
+    let token = null;
+
+    if (encabezado && encabezado.startsWith('Bearer ')) {
+      token = encabezado.split(' ')[1];
+    } else {
+      token = obtenerCookie(req, 'todotienda_token');
+    }
+
+    if (!token) {
       return res.status(401).json({
         mensaje: 'No autorizado. Debes iniciar sesión.'
       });
     }
-
-    const token = encabezado.split(' ')[1];
 
     const datosUsuario = jwt.verify(
       token,

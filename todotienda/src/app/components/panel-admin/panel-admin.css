@@ -1,0 +1,118 @@
+
+.panel {
+  padding: 30px;
+  max-width: 1200px;
+  margin: auto;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.encabezado h1 {
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.encabezado p {
+  color: #777;
+}
+
+.encabezado a {
+  background: #2563eb;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.tarjeta {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 6px #00000010;
+}
+
+.tarjeta h3 {
+  margin: 0 0 15px;
+  color: #666;
+  font-size: 16px;
+}
+
+.tarjeta p {
+  margin: 0;
+  font-size: 30px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.pedidos {
+  margin-top: 25px;
+}
+
+.pedidos h2 {
+  margin-bottom: 20px;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  padding: 13px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+th {
+  background: #f3f4f6;
+}
+
+select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.mensaje {
+  color: green;
+}
+
+.error {
+  color: red;
+}
+
+@media (max-width: 700px) {
+  .estadisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}

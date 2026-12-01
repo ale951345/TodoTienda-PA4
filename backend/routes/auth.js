@@ -3,7 +3,20 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const Usuario = require('../models/Usuario');
 
+const {
+  verificarToken
+} = require('../middleware/auth');
+
 const router = express.Router();
+
+// Configuración de la cookie compartida
+const opcionesCookie = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax',
+  path: '/',
+  maxAge: 60 * 60 * 1000
+};
 
 // REGISTRO DE USUARIO
 router.post('/registro', async (req, res) => {
@@ -36,7 +49,7 @@ router.post('/registro', async (req, res) => {
 
     const usuario = new Usuario({
       nombre,
-      correo,
+      correo: correo.toLowerCase().trim(),
       password: passwordCifrada,
       rol: 'usuario'
     });
@@ -49,6 +62,7 @@ router.post('/registro', async (req, res) => {
 
   } catch (error) {
     console.error('Error en el registro:', error.message);
+
     res.status(500).json({
       mensaje: 'Error al registrar el usuario.'
     });
@@ -96,6 +110,13 @@ router.post('/login', async (req, res) => {
       { expiresIn: '1h' }
     );
 
+    // Crear cookie compartida entre Angular y Next.js
+    res.cookie(
+      'todotienda_token',
+      token,
+      opcionesCookie
+    );
+
     res.status(200).json({
       mensaje: 'Inicio de sesión correcto.',
       token,
@@ -109,10 +130,54 @@ router.post('/login', async (req, res) => {
 
   } catch (error) {
     console.error('Error en el login:', error.message);
+
     res.status(500).json({
       mensaje: 'Error al iniciar sesión.'
     });
   }
+});
+
+// COMPROBAR SESIÓN ACTUAL
+router.get('/sesion', verificarToken, async (req, res) => {
+  try {
+    const usuario = await Usuario.findById(req.usuario.id)
+      .select('nombre correo rol');
+
+    if (!usuario) {
+      return res.status(401).json({
+        mensaje: 'Usuario no encontrado.'
+      });
+    }
+
+    res.status(200).json({
+      autenticado: true,
+      usuario: {
+        id: usuario._id,
+        nombre: usuario.nombre,
+        correo: usuario.correo,
+        rol: usuario.rol
+      }
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      mensaje: 'No se pudo comprobar la sesión.'
+    });
+  }
+});
+
+// CERRAR SESIÓN
+router.post('/logout', (req, res) => {
+  res.clearCookie('todotienda_token', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/'
+  });
+
+  res.status(200).json({
+    mensaje: 'Sesión cerrada correctamente.'
+  });
 });
 
 module.exports = router;

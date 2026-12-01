@@ -5,6 +5,7 @@ import { GestionarProductosComponent } from './components/gestionar-productos/ge
 import { LoginComponent } from './components/login/login';
 import { RegistroComponent } from './components/registro/registro';
 import { authGuard } from './guards/auth-guard';
+import { PanelAdminComponent } from './components/panel-admin/panel-admin';
 
 export const routes: Routes = [
   {
@@ -25,6 +26,11 @@ export const routes: Routes = [
     component: GestionarProductosComponent,
     canActivate: [authGuard]
   },
+  {
+  path: 'panel-admin',
+  component: PanelAdminComponent,
+  canActivate: [authGuard]
+},
   {
     path: '**',
     redirectTo: ''

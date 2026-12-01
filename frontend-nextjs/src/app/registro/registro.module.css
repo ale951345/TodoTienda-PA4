@@ -1,0 +1,118 @@
+.contenedor {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+  box-sizing: border-box;
+  background: #f5f7fb;
+  font-family: Arial, sans-serif;
+  color: #20263a;
+}
+
+.registro {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.registro h1 {
+  margin: 0 0 12px;
+  text-align: center;
+  color: #263c78;
+}
+
+.descripcion {
+  margin-bottom: 22px;
+  text-align: center;
+  color: #606a7e;
+  font-size: 14px;
+}
+
+.registro form {
+  display: flex;
+  flex-direction: column;
+}
+
+.registro label {
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.registro input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  margin-top: 6px;
+  border: 1px solid #d5dbea;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.registro input:focus {
+  outline: 2px solid #a9baf5;
+  border-color: #526ed1;
+}
+
+.registro button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.registro button:hover {
+  background: #1d4ed8;
+}
+
+.registro button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mensaje {
+  margin-top: 15px;
+  color: #18794e;
+  text-align: center;
+}
+
+.error {
+  margin-top: 15px;
+  color: #c62828;
+  text-align: center;
+}
+
+.login {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.login a,
+.volver {
+  color: #2563eb;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login a:hover,
+.volver:hover {
+  text-decoration: underline;
+}
+
+.volver {
+  display: block;
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+}

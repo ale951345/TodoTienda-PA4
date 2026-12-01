@@ -1,0 +1,97 @@
+<section class="panel">
+
+  <header class="encabezado">
+    <div>
+      <h1>Panel administrativo</h1>
+      <p>Resumen general de TodoTienda</p>
+    </div>
+
+    <div class="acciones">
+      <a routerLink="/gestionar-productos">
+        Gestionar productos
+      </a>
+
+      <button type="button" (click)="cerrarSesion()">
+        Cerrar sesión
+      </button>
+    </div>
+  </header>
+
+  <section class="estadisticas">
+
+    <article class="tarjeta">
+      <h3>Usuarios registrados</h3>
+      <p>{{ estadisticas.usuarios }}</p>
+    </article>
+
+    <article class="tarjeta">
+      <h3>Productos</h3>
+      <p>{{ estadisticas.productos }}</p>
+    </article>
+
+    <article class="tarjeta">
+      <h3>Pedidos</h3>
+      <p>{{ estadisticas.pedidos }}</p>
+    </article>
+
+  </section>
+
+  <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <section class="pedidos">
+    <h2>Gestión de pedidos</h2>
+
+    <p *ngIf="pedidos.length === 0">
+      Todavía no hay pedidos registrados.
+    </p>
+
+    <div class="tabla-contenedor" *ngIf="pedidos.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th>Actualizar</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let pedido of pedidos">
+            <td>
+              {{ pedido.cliente?.nombre || 'Cliente' }}
+            </td>
+
+            <td>
+              {{ pedido.createdAt | date:'dd/MM/yyyy' }}
+            </td>
+
+            <td>
+              S/ {{ pedido.total | number:'1.2-2' }}
+            </td>
+
+            <td>{{ pedido.estado }}</td>
+
+            <td>
+              <select
+                #estado
+                [value]="pedido.estado"
+                (change)="cambiarEstado(pedido._id, estado.value)"
+              >
+                <option value="pendiente">Pendiente</option>
+                <option value="confirmado">Confirmado</option>
+                <option value="enviado">Enviado</option>
+                <option value="entregado">Entregado</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+</section>

@@ -1,4 +1,5 @@
 <section class="inicio">
+
   <header>
     <h1>Bienvenido a TodoTienda</h1>
     <p>Encuentra tus productos favoritos en un solo lugar.</p>
@@ -6,18 +7,43 @@
 
   <nav>
     <a routerLink="/">Inicio</a>
-    <a routerLink="/gestionar-productos">Gestionar productos</a>
+
+    <a
+      *ngIf="esAdmin"
+      routerLink="/gestionar-productos"
+    >
+      Gestionar productos
+    </a>
   </nav>
 
   <section class="presentacion">
+
     <h2>Tu tienda, más fácil</h2>
-    <p>
-      Explora nuestro catálogo y administra tus productos
-      de forma sencilla.
+
+    <p *ngIf="esAdmin">
+      Administra los productos de TodoTienda de forma sencilla.
     </p>
 
-    <a routerLink="/gestionar-productos" class="boton">
-      Ver productos
+    <p *ngIf="!esAdmin">
+      Explora nuestro catálogo y encuentra los productos que necesitas.
+    </p>
+
+    <a
+      *ngIf="esAdmin"
+      routerLink="/gestionar-productos"
+      class="boton"
+    >
+      Gestionar productos
     </a>
+
+    <a
+      *ngIf="!esAdmin"
+      href="http://localhost:3001/"
+      class="boton"
+    >
+      Ir a la tienda
+    </a>
+
   </section>
+
 </section>

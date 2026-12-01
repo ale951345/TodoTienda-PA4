@@ -1,5 +1,6 @@
 # Dependencias
 node_modules/
+**/node_modules/
 
 # Variables privadas
 .env
@@ -8,8 +9,13 @@ node_modules/
 
 # Archivos generados
 dist/
+**/dist/
+.next/
+**/.next/
 .angular/
+**/.angular/
 coverage/
+**/coverage/
 
 # Sistema
 .DS_Store

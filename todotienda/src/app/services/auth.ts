@@ -1,17 +1,23 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
+
+interface Usuario {
+  id: string;
+  nombre: string;
+  correo: string;
+  rol: 'admin' | 'usuario';
+}
 
 interface RespuestaAuth {
   mensaje: string;
   token: string;
-  usuario: {
-    id: string;
-    nombre: string;
-    correo: string;
-    rol: 'admin' | 'usuario';
-  };
+  usuario: Usuario;
+}
+
+interface RespuestaSesion {
+  autenticado: boolean;
+  usuario: Usuario;
 }
 
 @Injectable({
@@ -34,13 +40,15 @@ export class AuthService {
     );
   }
 
+  // Iniciar sesión y recibir la cookie del backend
   login(datos: {
     correo: string;
     password: string;
   }): Observable<RespuestaAuth> {
     return this.http.post<RespuestaAuth>(
       `${this.apiUrl}/login`,
-      datos
+      datos,
+      { withCredentials: true }
     );
   }
 
@@ -49,22 +57,52 @@ export class AuthService {
     localStorage.setItem('usuario', JSON.stringify(respuesta.usuario));
   }
 
+  // Comprobar la sesión mediante la cookie compartida
+  verificarSesion(): Observable<RespuestaSesion> {
+    return this.http.get<RespuestaSesion>(
+      `${this.apiUrl}/sesion`,
+      { withCredentials: true }
+    ).pipe(
+      tap((respuesta) => {
+        localStorage.setItem(
+          'usuario',
+          JSON.stringify(respuesta.usuario)
+        );
+      })
+    );
+  }
+
   obtenerToken(): string | null {
     return localStorage.getItem('token');
   }
 
-  obtenerUsuario(): RespuestaAuth['usuario'] | null {
+  obtenerUsuario(): Usuario | null {
     const usuario = localStorage.getItem('usuario');
+
     return usuario ? JSON.parse(usuario) : null;
   }
 
+  // Cierre de sesión en el backend y eliminación de la cookie
+  cerrarSesionServidor(): Observable<{ mensaje: string }> {
+    return this.http.post<{ mensaje: string }>(
+      `${this.apiUrl}/logout`,
+      {},
+      { withCredentials: true }
+    ).pipe(
+      tap(() => {
+        this.cerrarSesion();
+      })
+    );
+  }
+
+  // Eliminar los datos locales
   cerrarSesion(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('usuario');
   }
 
   estaAutenticado(): boolean {
-    return !!this.obtenerToken();
+    return !!this.obtenerToken() || !!this.obtenerUsuario();
   }
 
   esAdmin(): boolean {
