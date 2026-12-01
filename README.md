@@ -1,58 +1,117 @@
 
-# TodoTienda - Proyecto PA3
+# TodoTienda - Proyecto PA4
 
 ## 1. Descripción
-TodoTienda es una aplicación web para gestionar productos de una tienda. Permite registrar, consultar, actualizar y eliminar productos. En esta versión se incorporan autenticación, autorización por roles y un panel secundario desarrollado en React.
+
+TodoTienda es una aplicación web de comercio electrónico orientada a la venta de productos tecnológicos. Permite a los clientes registrarse, iniciar sesión, consultar productos, agregarlos al carrito y realizar pedidos.
+
+También cuenta con un panel administrativo para gestionar productos, consultar estadísticas y administrar los pedidos.
+
+El proyecto utiliza Angular y Next.js como interfaces web, conectadas a un mismo backend y base de datos.
 
 ## 2. Tecnologías utilizadas
+
 - Angular y TypeScript.
-- React y TypeScript.
+- React y Next.js.
+- JavaScript y TypeScript.
 - Node.js y Express.
 - MongoDB y Mongoose.
 - JWT y bcrypt.
-- Axios y Context API.
+- Context API y localStorage.
+- CSS.
 
 ## 3. Estructura del proyecto
-- `todotienda/`: aplicación principal desarrollada en Angular.
-- `react-todotienda/`: panel secundario desarrollado en React.
-- `backend/`: API REST y conexión con MongoDB.
-- `CHANGELOG.md`: registro de cambios.
-- `.env.example`: ejemplo de configuración del backend.
+
+- `backend/`: servidor, API REST, modelos y rutas.
+- `todotienda/`: aplicación administrativa desarrollada en Angular.
+- `frontend-nextjs/`: tienda virtual desarrollada con Next.js.
+- `README.md`: documentación del proyecto.
 
 ## 4. Funcionalidades
+
+### Cliente
 - Registro e inicio de sesión.
-- Autenticación mediante JWT.
-- Contraseñas protegidas con bcrypt.
-- Roles de administrador y usuario.
-- Gestión de productos mediante CRUD.
-- Rutas protegidas.
-- Conexión de Angular y React al mismo backend.
+- Consulta de productos.
+- Búsqueda y filtrado por categorías.
+- Carrito de compras.
+- Registro de pedidos.
+- Consulta del historial de pedidos.
+- Cierre de sesión.
+
+### Administrador
+- Inicio de sesión con rol de administrador.
+- Panel administrativo.
+- Consulta de estadísticas.
+- Registro, edición y eliminación de productos.
+- Consulta de pedidos.
+- Actualización del estado de los pedidos.
 
 ## 5. Instalación y ejecución
 
+Antes de iniciar el proyecto, se debe tener instalado Node.js, npm y MongoDB.
+
 ### Backend
+
 1. Ingresar a la carpeta `backend`.
-2. Ejecutar `npm install`.
-3. Configurar las variables de entorno tomando como referencia `.env.example`.
-4. Ejecutar `npm run dev`.
+2. Ejecutar:
+
+   `npm install`
+
+3. Configurar las variables de entorno utilizando `.env.example` como referencia y crear el archivo `.env`.
+4. Iniciar el servidor:
+
+   `npm run dev`
+
+El backend se ejecuta en:
+
+`http://localhost:3000`
 
 ### Angular
+
 1. Ingresar a la carpeta `todotienda`.
-2. Ejecutar `npm install`.
-3. Ejecutar `ng serve`.
+2. Instalar las dependencias:
 
-### React
-1. Ingresar a la carpeta `react-todotienda`.
-2. Ejecutar `npm install`.
-3. Ejecutar `npm run dev`.
+   `npm install`
 
-## 6. Direcciones locales
-- Backend: http://localhost:3000
-- Angular: http://localhost:4200
-- React: http://localhost:5173
+3. Iniciar la aplicación:
 
-## 7. Base de datos
-La aplicación utiliza MongoDB para almacenar los usuarios y productos de manera persistente.
+   `ng serve`
 
-## 8. Seguridad
-Las contraseñas se protegen mediante bcrypt y la autenticación utiliza JWT. Las operaciones administrativas están restringidas según el rol del usuario.
+La aplicación administrativa se ejecuta en:
+
+`http://localhost:4200`
+
+### Next.js
+
+1. Ingresar a la carpeta `frontend-nextjs`.
+2. Instalar las dependencias:
+
+   `npm install`
+
+3. Iniciar la tienda virtual:
+
+   `npm run dev -- -p 3001`
+
+La tienda virtual se ejecuta en:
+
+`http://localhost:3001`
+
+## 6. Base de datos
+
+La aplicación utiliza MongoDB para almacenar la información de usuarios, productos y pedidos.
+
+Angular y Next.js utilizan el mismo backend para consultar y gestionar la información.
+
+## 7. Seguridad
+
+- Autenticación mediante JWT.
+- Protección de contraseñas con bcrypt.
+- Control de acceso según el rol del usuario.
+- Rutas protegidas para operaciones administrativas.
+- Uso de cookies HttpOnly para la sesión compartida.
+
+## 8. Repositorio
+
+Proyecto desarrollado como parte del trabajo académico PA4.
+
+GitHub: https://github.com/ale951345/TodoTienda-PA4
